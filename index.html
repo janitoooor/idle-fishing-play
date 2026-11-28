@@ -15,7 +15,17 @@
         user-select: none; -webkit-user-select: none;
       }
       #game-loading[hidden] { display: none; }
-      #game-loading p { margin: 6px 0; }
+      #game-loading p { margin: 6px 0 3px; }
+      #game-loading .loading-step {
+        display: block; margin: 0; color: #d9d8ae; font: 400 13px/1.25 Georgia, serif;
+      }
+      #game-loading progress {
+        appearance: none; display: block; width: 100%; height: 10px; margin: 10px 0 0;
+        overflow: hidden; border: 1px solid #a9956c; border-radius: 5px; background: #192d27;
+      }
+      #game-loading progress::-webkit-progress-bar { background: #192d27; }
+      #game-loading progress::-webkit-progress-value { background: linear-gradient(#e0c58b,#bd965c); }
+      #game-loading progress::-moz-progress-bar { background: linear-gradient(#e0c58b,#bd965c); }
       #game-loading svg { display: block; width: min(71vw, 265px); height: auto; }
       .loading-wake { stroke: #adbd958a; stroke-linecap: round; fill: none; }
       .loading-lure { animation: lure-drift 1.8s ease-in-out infinite alternate; }
@@ -28,11 +38,11 @@
         .loading-lure, .loading-fish, .loading-tail { animation: none; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-BlQA4pkK.js"></script>
+    <script type="module" crossorigin src="./assets/index-F09JEg1u.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-ewYjeDgG.css">
   </head>
   <body>
-    <div id="game-loading" role="status">
+    <div id="game-loading">
       <svg viewBox="0 0 238 91" aria-hidden="true">
         <path class="loading-wake" d="M15 67q27-6 53 0m99 7q22-5 44 0m-73-54q29-5 51 0M28 31l24-1" />
         <g class="loading-lure">
@@ -48,7 +58,11 @@
           <circle cx="108" cy="46" r="2" fill="#e9ce86"/>
         </g>
       </svg>
-      <p>Загружаем озеро…</p>
+      <div role="status" aria-atomic="true">
+        <p id="loading-stage">Загружаем игру…</p>
+        <span class="loading-step" id="loading-step">Этап 1 из 3</span>
+      </div>
+      <progress id="loading-progress" value="0" max="3" aria-label="Завершённые этапы запуска игры"></progress>
     </div>
     <main class="game">
       <div class="game-frame">
