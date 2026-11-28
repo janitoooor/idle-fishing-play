@@ -2,12 +2,21 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="only dark" />
     <meta name="theme-color" content="#182b27" />
     <link rel="icon" href="data:," />
     <title>Idle Fishing</title>
+    <script>
+      // On older iOS Safari these document listeners make both taps reach game controls.
+      // Leave the native clicks and scrolling alone, including during loading.
+      for (const type of ['dblclick', 'touchend']) {
+        document.addEventListener(type, () => {}, true);
+      }
+    </script>
     <style>
+      /* Keep double taps inside the game, including loading and top-layer dialogs. */
+      *, ::backdrop { touch-action: manipulation; }
       #game-loading {
         position: fixed; inset: 0; z-index: 20; display: grid; place-content: center;
         background: radial-gradient(ellipse at 50% 49%, #416852, transparent 68%), #253e34;
@@ -188,7 +197,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BelitaM-.js","bytes":566148},"style":{"url":"./assets/index-Dzw_QsRY.css","bytes":171800}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Bv4wyUNI.js","bytes":566148},"style":{"url":"./assets/index-CMc9ImP_.css","bytes":171774}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
