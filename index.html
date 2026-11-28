@@ -15,14 +15,20 @@
         user-select: none; -webkit-user-select: none;
       }
       #game-loading[hidden] { display: none; }
+      .game[inert] { visibility: hidden; }
       #game-loading p { margin: 6px 0 3px; }
-      #game-loading .loading-step {
-        display: block; margin: 0; color: #d9d8ae; font: 400 13px/1.25 Georgia, serif;
+      #loading-percent {
+        color: #d9d8ae; font: 700 16px/1.25 Georgia, serif; font-variant-numeric: tabular-nums;
+      }
+      #loading-retry {
+        margin: 12px auto 0; padding: 6px 14px; border: 1px solid #a9956c; border-radius: 5px;
+        color: inherit; background: #192d27; font: inherit; cursor: pointer;
       }
       #game-loading progress {
         appearance: none; display: block; width: 100%; height: 10px; margin: 10px 0 0;
         overflow: hidden; border: 1px solid #a9956c; border-radius: 5px; background: #192d27;
       }
+      #game-loading progress[hidden] { display: none; }
       #game-loading progress::-webkit-progress-bar { background: #192d27; }
       #game-loading progress::-webkit-progress-value { background: linear-gradient(#e0c58b,#bd965c); }
       #game-loading progress::-moz-progress-bar { background: linear-gradient(#e0c58b,#bd965c); }
@@ -38,8 +44,8 @@
         .loading-lure, .loading-fish, .loading-tail { animation: none; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-F09JEg1u.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ewYjeDgG.css">
+    
+    
   </head>
   <body>
     <div id="game-loading">
@@ -58,13 +64,12 @@
           <circle cx="108" cy="46" r="2" fill="#e9ce86"/>
         </g>
       </svg>
-      <div role="status" aria-atomic="true">
-        <p id="loading-stage">Загружаем игру…</p>
-        <span class="loading-step" id="loading-step">Этап 1 из 3</span>
-      </div>
-      <progress id="loading-progress" value="0" max="3" aria-label="Завершённые этапы запуска игры"></progress>
+      <p id="loading-stage" role="status">Загружаем игру…</p>
+      <span id="loading-percent" aria-hidden="true" hidden>0%</span>
+      <progress id="loading-progress" max="100" aria-label="Загрузка файлов игры"></progress>
+      <button id="loading-retry" type="button" hidden>Повторить</button>
     </div>
-    <main class="game">
+    <main class="game" inert>
       <div class="game-frame">
         <canvas data-testid="game-canvas" tabindex="0" aria-describedby="game-message game-keyboard"></canvas>
         <header class="hud-top" hidden>
@@ -187,5 +192,67 @@
         <p class="panel-feedback" role="status" data-testid="panel-feedback"></p>
       </dialog>
     </main>
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DcHPFx1Q.js","bytes":546812},"style":{"url":"./assets/index-ewYjeDgG.css","bytes":163636}};
+// The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
+const loadingBar = document.querySelector('#loading-progress');
+const loadingPercent = document.querySelector('#loading-percent');
+const totalBytes = startupFiles.script.bytes + startupFiles.style.bytes;
+let receivedBytes = 0;
+
+function countBytes(bytes) {
+  receivedBytes += bytes;
+  const percent = Math.floor(receivedBytes * 100 / totalBytes);
+  if (loadingBar.value === percent) return;
+  loadingBar.value = percent;
+  loadingPercent.textContent = percent + '%';
+}
+
+async function download(file) {
+  const response = await fetch(file.url);
+  if (!response.ok) throw new Error('Startup request failed: ' + file.url);
+  let fileBytes = 0;
+  const stream = response.body.pipeThrough(new TransformStream({
+    transform(chunk, controller) {
+      fileBytes += chunk.byteLength;
+      if (fileBytes > file.bytes) throw new Error('Unexpected startup file size: ' + file.url);
+      countBytes(chunk.byteLength);
+      controller.enqueue(chunk);
+    },
+  }));
+  const content = await new Response(stream).text();
+  if (fileBytes !== file.bytes) throw new Error('Incomplete startup file: ' + file.url);
+  return content;
+}
+
+function showDownloadError() {
+  document.querySelector('#loading-stage').textContent = 'Не удалось загрузить игру';
+  loadingBar.hidden = true;
+  loadingPercent.hidden = true;
+  const retry = document.querySelector('#loading-retry');
+  retry.hidden = false;
+  retry.onclick = () => location.reload();
+}
+
+async function loadGame() {
+  loadingBar.value = 0;
+  loadingPercent.hidden = false;
+  const [code, css] = await Promise.all([download(startupFiles.script), download(startupFiles.style)]);
+
+  const style = document.createElement('style');
+  const cssUrl = new URL(startupFiles.style.url, document.baseURI);
+  // Relative URLs inside the downloaded stylesheet used to resolve against the stylesheet.
+  style.textContent = css.replace(/url\((["']?)(\.{1,2}\/[^"'()]+)\1\)/g, (_, quote, url) =>
+    'url(' + JSON.stringify(new URL(url, cssUrl).href) + ')');
+  document.head.append(style);
+
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.textContent = code;
+  script.addEventListener('error', showDownloadError, { once: true });
+  document.head.append(script);
+}
+
+void loadGame().catch(showDownloadError);
+</script>
   </body>
 </html>
