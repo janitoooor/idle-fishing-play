@@ -77,6 +77,7 @@
     <main class="game" inert>
       <div class="game-frame">
         <canvas data-testid="game-canvas" tabindex="0" aria-describedby="game-message game-keyboard"></canvas>
+        <button type="button" class="cast-clip-marker" data-testid="cast-clip-marker" data-icon="cast-clip" data-copy-label="castClipRecast" hidden></button>
         <header class="hud-top" hidden>
           <div class="lake-status hud-plate" data-testid="lake-status">
             <div class="hud-level"><span></span><span class="xp-earned" data-testid="xp-earned" role="status" hidden></span></div>
@@ -134,6 +135,7 @@
           </div>
           <div class="right-tools">
             <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
+            <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip"></span></button>
             <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
             <div class="drag-control" data-testid="drag-control" hidden>
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
@@ -234,7 +236,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DUX7qTqK.js","bytes":604079},"style":{"url":"./assets/index-OxHvsISa.css","bytes":184954}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DFXBwrb9.js","bytes":607855},"style":{"url":"./assets/index-DCVqwf6r.css","bytes":185972}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
