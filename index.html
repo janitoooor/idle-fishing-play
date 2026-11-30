@@ -137,7 +137,10 @@
               </button>
               <section id="drag-panel" class="hud-plate" data-testid="drag-panel" aria-labelledby="drag-title" hidden>
                 <header><h2 id="drag-title" data-copy="drag"></h2><span class="drag-threshold" data-testid="drag-threshold"></span></header>
-                <div class="drag-levels"></div>
+                <div class="drag-scale" data-testid="drag-scale">
+                  <div class="drag-track" aria-hidden="true"><i class="drag-needle"></i></div>
+                  <input type="range" min="1" step="1" data-testid="drag-level" data-copy-label="drag" />
+                </div>
                 <button type="button" class="drag-lock" data-testid="drag-lock" data-icon="lock"><span></span></button>
               </section>
             </div>
@@ -213,7 +216,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DDDxb94c.js","bytes":569490},"style":{"url":"./assets/index-DBE-3c5H.css","bytes":182909}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-CytrCjry.js","bytes":570489},"style":{"url":"./assets/index-DQmtUDoc.css","bytes":184453}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
