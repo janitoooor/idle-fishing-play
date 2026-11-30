@@ -127,6 +127,10 @@
               <input id="cast-distance" type="range" aria-orientation="vertical" data-testid="cast-distance" data-copy-label="castRange" />
               <input id="shore-depth" type="range" aria-orientation="vertical" data-testid="shore-depth" data-copy-label="depth" hidden />
               <div class="distance-gesture" aria-hidden="true"></div>
+              <div id="depth-adjustments" class="depth-adjustments" hidden>
+                <button type="button" class="tile hud-plate" data-testid="depth-more"></button>
+                <button type="button" class="tile hud-plate" data-testid="depth-less"></button>
+              </div>
             </div>
           </div>
           <div class="right-tools">
@@ -141,7 +145,7 @@
                   <span class="ruler-value" data-testid="drag-threshold" aria-hidden="true"></span>
                   <div class="quick-marks" aria-hidden="true"></div>
                   <i class="quick-pointer" aria-hidden="true"></i>
-                  <input type="range" step="0.01" aria-orientation="vertical" data-testid="drag-level" data-copy-label="drag" />
+                  <input type="range" step="any" aria-orientation="vertical" data-testid="drag-level" data-copy-label="drag" />
                 </div>
                 <button type="button" class="tile hud-plate drag-lock" data-testid="drag-lock" data-icon="unlock" data-copy-label="dragLock"></button>
               </section>
@@ -218,7 +222,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-C50nHFRJ.js","bytes":573133},"style":{"url":"./assets/index-CokCHy1i.css","bytes":183625}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-C0Nk7P_B.js","bytes":574399},"style":{"url":"./assets/index-4v-VJ78f.css","bytes":184146}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
