@@ -120,7 +120,7 @@
             <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" aria-controls="distance-track" aria-expanded="false">
               <span class="quick-value"></span>
             </button>
-            <div id="distance-track" class="distance-track" hidden>
+            <div id="distance-track" class="distance-track quick-ruler" hidden>
               <span class="ruler-value" aria-hidden="true"></span>
               <div class="quick-marks" aria-hidden="true"></div>
               <i class="quick-pointer" aria-hidden="true"></i>
@@ -135,13 +135,14 @@
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
                 <span class="quick-value" data-testid="drag-reading"></span>
               </button>
-              <section id="drag-panel" class="hud-plate" data-testid="drag-panel" aria-labelledby="drag-title" hidden>
-                <header><h2 id="drag-title" data-copy="drag"></h2><span class="drag-threshold" data-testid="drag-threshold"></span></header>
-                <div class="drag-scale" data-testid="drag-scale">
-                  <div class="drag-track" aria-hidden="true"><i class="drag-needle"></i></div>
-                  <input type="range" min="1" step="1" aria-orientation="vertical" data-testid="drag-level" data-copy-label="drag" />
+              <section id="drag-panel" data-testid="drag-panel" data-copy-label="drag" hidden>
+                <div class="drag-scale quick-ruler" data-testid="drag-scale">
+                  <span class="ruler-value" data-testid="drag-threshold" aria-hidden="true"></span>
+                  <div class="quick-marks" aria-hidden="true"></div>
+                  <i class="quick-pointer" aria-hidden="true"></i>
+                  <input type="range" step="0.01" aria-orientation="vertical" data-testid="drag-level" data-copy-label="drag" />
                 </div>
-                <button type="button" class="drag-lock" data-testid="drag-lock" data-icon="lock"><span></span></button>
+                <button type="button" class="tile hud-plate drag-lock" data-testid="drag-lock" data-icon="unlock" data-copy-label="dragLock"></button>
               </section>
             </div>
           </div>
@@ -216,7 +217,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BRlF9qok.js","bytes":570418},"style":{"url":"./assets/index-DZoYNTAm.css","bytes":185073}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Jzg9OWzq.js","bytes":570791},"style":{"url":"./assets/index-BBwit6w-.css","bytes":183661}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
