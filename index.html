@@ -121,6 +121,7 @@
               <span class="quick-value"></span>
             </button>
             <div id="distance-track" class="distance-track" hidden>
+              <span class="ruler-value" aria-hidden="true"></span>
               <div class="quick-marks" aria-hidden="true"></div>
               <i class="quick-pointer" aria-hidden="true"></i>
               <input id="cast-distance" type="range" step="0.1" aria-orientation="vertical" data-testid="cast-distance" data-copy-label="castRange" />
@@ -131,9 +132,14 @@
           <div class="right-tools">
             <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
             <div class="drag-control" data-testid="drag-control" hidden>
-              <button type="button" class="reel-drag" data-testid="drag-toggle" role="slider"
-                aria-valuemin="1" aria-orientation="horizontal" data-copy-label="drag" aria-describedby="drag-help"><span class="drag-reading" data-testid="drag-reading" aria-hidden="true"></span></button>
-              <span class="sr-only" id="drag-help" data-copy="dragHelp"></span>
+              <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
+                <span class="quick-value" data-testid="drag-reading"></span>
+              </button>
+              <section id="drag-panel" class="hud-plate" data-testid="drag-panel" aria-labelledby="drag-title" hidden>
+                <header><h2 id="drag-title" data-copy="drag"></h2><span class="drag-threshold" data-testid="drag-threshold"></span></header>
+                <div class="drag-levels"></div>
+                <button type="button" class="drag-lock" data-testid="drag-lock" data-icon="lock"><span></span></button>
+              </section>
             </div>
           </div>
           <div class="shore-tools" data-testid="shore-tools">
@@ -207,7 +213,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DPTw1Q-l.js","bytes":572103},"style":{"url":"./assets/index-BvozKNoN.css","bytes":183844}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DehbSMCA.js","bytes":566337},"style":{"url":"./assets/index-DBE-3c5H.css","bytes":182909}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
