@@ -79,7 +79,7 @@
         <canvas data-testid="game-canvas" tabindex="0" aria-describedby="game-message game-keyboard"></canvas>
         <header class="hud-top" hidden>
           <div class="lake-status hud-plate" data-testid="lake-status">
-            <span class="hud-level"></span>
+            <div class="hud-level"><span></span><span class="xp-earned" data-testid="xp-earned" role="status" hidden></span></div>
             <progress class="hud-xp" data-testid="hud-experience" data-copy-label="nextLevelProgress" max="100" value="0"></progress>
             <div class="lake-clock">
               <span class="lake-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 5v5l3 2"/></svg><time></time></span>
@@ -98,11 +98,10 @@
           </nav>
           <aside class="lake-notices" data-copy-label="messages">
             <p class="snack" id="game-message" data-testid="message" role="status"></p>
-            <p class="rig-alert" data-testid="rig-alert" role="status" hidden></p>
             <div class="gesture-hints" data-testid="gesture-hints" aria-hidden="true"><span></span><span></span></div>
-            <p class="water-reading" data-testid="water-reading" hidden></p>
           </aside>
         </header>
+        <p class="route-hint" data-testid="route-hint" hidden></p>
         <button class="world-pin" data-building="wormPatch" data-icon="site-wormPatch" data-copy-label="wormPatch" hidden></button>
         <button class="world-pin" data-building="silt" data-icon="site-silt" data-copy-label="siltBank" hidden></button>
         <button class="world-pin" data-building="gardener" data-icon="site-gardener" data-copy-label="gardener" hidden></button>
@@ -113,6 +112,7 @@
         <div class="fishing-feedback" aria-hidden="true"></div>
         <footer class="game-footer" hidden>
           <div class="joystick" data-testid="joystick" role="group" data-copy-label="joystick" hidden><i aria-hidden="true"></i><svg class="stick-arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9l5 7H45z M91 50l-7 5V45z M50 91l-5-7h10z M9 50l7-5v10z" fill="#d2bc91"/></svg></div>
+          <p class="water-reading" data-testid="water-reading" hidden></p>
           <div class="cast-distance" hidden>
             <button type="button" class="tile hud-plate distance-toggle" data-testid="distance-toggle" data-icon="ruler" aria-controls="distance-track" aria-expanded="false">
               <span class="quick-value"></span>
@@ -130,6 +130,7 @@
             </div>
           </div>
           <div class="right-tools">
+            <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
             <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
             <div class="drag-control" data-testid="drag-control" hidden>
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
@@ -217,7 +218,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-D9Zw8P3B.js","bytes":571335},"style":{"url":"./assets/index-BBwit6w-.css","bytes":183661}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-C50nHFRJ.js","bytes":573133},"style":{"url":"./assets/index-CokCHy1i.css","bytes":183625}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
