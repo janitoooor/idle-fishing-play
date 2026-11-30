@@ -106,6 +106,8 @@
         <button class="world-pin" data-building="shop" data-icon="site-shop" data-copy-label="shop" hidden></button>
         <button class="world-pin" data-building="house" data-icon="site-house" data-copy-label="house" hidden></button>
         <button class="world-pin" data-building="market" data-icon="site-market" data-copy-label="market" hidden></button>
+        <button class="world-pin" data-building="grocery" data-icon="site-grocery" data-copy-label="grocery" hidden></button>
+        <button class="world-pin" data-building="groundbaitShop" data-icon="site-groundbaitShop" data-copy-label="groundbaitShop" hidden></button>
         <button class="world-pin" data-building="cafe" data-icon="site-cafe" data-copy-label="cafe" hidden></button>
         <div class="fishing-feedback" aria-hidden="true"></div>
         <footer class="game-footer" hidden>
@@ -133,7 +135,11 @@
           <div class="right-tools">
             <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
             <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip"></span></button>
-            <button type="button" class="tile hud-plate feed-water" data-testid="feed-water" data-icon="groundbait" aria-pressed="false" hidden><span data-copy="feedShort"></span></button>
+            <div class="feed-tools">
+              <button type="button" class="tile hud-plate feed-water" data-testid="feed-water" data-icon="groundbait" aria-pressed="false" hidden><span data-copy="feedShort"></span></button>
+              <button type="button" class="mix-toggle" aria-controls="mix-picker" aria-expanded="false" data-copy-label="chooseGroundbait" data-testid="choose-groundbait"></button>
+              <div id="mix-picker" class="mix-picker" role="group" data-copy-label="chooseGroundbait" data-testid="groundbait-picker" tabindex="-1" hidden></div>
+            </div>
             <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
             <div class="drag-control" data-testid="drag-control" hidden>
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
@@ -234,7 +240,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Bk-1ofGe.js","bytes":634835},"style":{"url":"./assets/index-D8FKhI8n.css","bytes":190504}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DjyKHXlq.js","bytes":664957},"style":{"url":"./assets/index-DL9npr_1.css","bytes":206090}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
