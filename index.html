@@ -112,7 +112,6 @@
         <div class="fishing-feedback" aria-hidden="true"></div>
         <footer class="game-footer" hidden>
           <div class="joystick" data-testid="joystick" role="group" data-copy-label="joystick" hidden><i aria-hidden="true"></i><svg class="stick-arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9l5 7H45z M91 50l-7 5V45z M50 91l-5-7h10z M9 50l7-5v10z" fill="#d2bc91"/></svg></div>
-          <p class="water-reading" data-testid="water-reading" hidden></p>
           <div class="cast-distance" hidden>
             <button type="button" class="tile hud-plate distance-toggle" data-testid="distance-toggle" data-icon="ruler" aria-controls="distance-track" aria-expanded="false">
               <span class="quick-value"></span>
@@ -153,6 +152,18 @@
           </div>
           <div class="shore-tools" data-testid="shore-tools">
             <nav class="baits" data-copy-label="baits" data-testid="quick-baits"></nav>
+            <p class="water-reading" data-testid="water-reading" hidden>
+              <span class="water-reading-cell" data-icon="water-depth">
+                <span class="sr-only" data-copy="waterDepthReading"></span><span data-water-depth></span>
+              </span>
+              <span class="water-reading-cell">
+                <span class="sr-only" data-copy="waterBottomReading"></span><span data-water-bottom></span>
+              </span>
+              <span class="water-reading-cell">
+                <span data-water-bait-icon aria-hidden="true"></span>
+                <span class="sr-only" data-water-bait-name></span><span data-water-bait></span>
+              </span>
+            </p>
           </div>
           <div class="fight-dock">
             <section class="fishing-meters" data-testid="fishing-meters" hidden>
@@ -223,7 +234,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-r98_zfDJ.js","bytes":576817},"style":{"url":"./assets/index-Cz-hTtmg.css","bytes":184853}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Cs74a-5a.js","bytes":578659},"style":{"url":"./assets/index-Cihsk_24.css","bytes":185147}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
