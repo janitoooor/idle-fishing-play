@@ -137,11 +137,6 @@
           <div class="right-tools">
             <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
             <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip"></span></button>
-            <div class="feed-tools">
-              <button type="button" class="tile hud-plate feed-water" data-testid="feed-water" data-icon="groundbait" aria-pressed="false" hidden><span data-copy="feedShort"></span></button>
-              <button type="button" class="mix-toggle" aria-controls="mix-picker" aria-expanded="false" data-copy-label="chooseGroundbait" data-testid="choose-groundbait"></button>
-              <div id="mix-picker" class="mix-picker" role="group" data-copy-label="chooseGroundbait" data-testid="groundbait-picker" tabindex="-1" hidden></div>
-            </div>
             <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
             <div class="drag-control" data-testid="drag-control" hidden>
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
@@ -159,7 +154,7 @@
             </div>
           </div>
           <div class="shore-tools" data-testid="shore-tools">
-            <nav class="baits" data-copy-label="baits" data-testid="quick-baits"></nav>
+            <nav class="baits" aria-label="Наживки и прикормки" data-testid="quick-baits"></nav>
             <p class="water-reading" data-testid="water-reading" hidden>
               <span class="water-reading-cell" data-icon="water-depth">
                 <span class="sr-only" data-copy="waterDepthReading"></span><span data-water-depth></span>
@@ -213,6 +208,7 @@
             <input id="effects-volume" type="range" min="0" max="100" value="100" data-testid="effects-volume">
           </div>
           <button type="button" data-testid="fullscreen" data-copy="fullscreen" hidden></button>
+          <button type="button" data-testid="mentor-settings-book">Уроки Семёныча</button>
           <details class="settings-more">
             <summary>Дополнительно</summary>
             <div class="settings-status">
@@ -238,7 +234,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-wMXXcV3r.js","bytes":759998},"style":{"url":"./assets/index-BgRTyzl6.css","bytes":237062}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DGjPrNFy.js","bytes":812331},"style":{"url":"./assets/index-C2oaamB2.css","bytes":250287}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
