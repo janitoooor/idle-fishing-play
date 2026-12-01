@@ -115,10 +115,10 @@
         <footer class="game-footer" hidden>
           <div class="joystick" data-testid="joystick" role="group" data-copy-label="joystick" hidden><i aria-hidden="true"></i><svg class="stick-arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9l5 7H45z M91 50l-7 5V45z M50 91l-5-7h10z M9 50l7-5v10z" fill="#d2bc91"/></svg></div>
           <div class="cast-distance" hidden>
-            <button type="button" class="tile hud-plate distance-toggle" data-testid="distance-toggle" data-icon="ruler" aria-controls="distance-track" aria-expanded="false">
+            <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" aria-controls="distance-track" aria-expanded="false">
               <span class="quick-value"></span>
             </button>
-            <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" aria-controls="distance-track" aria-expanded="false">
+            <button type="button" class="tile hud-plate distance-toggle" data-testid="distance-toggle" data-icon="ruler" aria-controls="distance-track" aria-expanded="false">
               <span class="quick-value"></span>
             </button>
             <div id="distance-track" class="distance-track quick-ruler" hidden>
@@ -136,8 +136,6 @@
           </div>
           <div class="right-tools">
             <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
-            <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip"></span></button>
-            <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
             <div class="drag-control" data-testid="drag-control" hidden>
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
                 <span class="quick-value" data-testid="drag-reading"></span>
@@ -152,6 +150,8 @@
                 <button type="button" class="tile hud-plate drag-lock" data-testid="drag-lock" data-icon="unlock" data-copy-label="dragLock"></button>
               </section>
             </div>
+            <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip"></span></button>
+            <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
           </div>
           <div class="shore-tools" data-testid="shore-tools">
             <nav class="baits" aria-label="Наживки и прикормки" data-testid="quick-baits"></nav>
@@ -177,7 +177,7 @@
                 <div class="load-track"><meter class="sr-only" id="tension" min="0" max="1" high="0.88" optimum="0" value="0"></meter><i aria-hidden="true"></i></div><span id="load-status"></span>
               </div>
               <div class="reading hud-plate"><span id="line-reading"><span></span></span>
-                <span id="distance-reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7v10m20-10v10M5 12h14m-11-3-3 3 3 3m8-6 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span></span></span></div>
+                <span id="distance-reading" data-icon="fish-distance"><span></span></span></div>
             </section>
           </div>
         </footer>
@@ -192,23 +192,23 @@
           <button type="button" class="close-dialog" data-testid="close-dialog" data-copy-label="close">×</button>
         </div>
         <nav class="settings-tabs" data-copy-label="settings" hidden>
-          <button type="button" data-section="audio" data-copy="soundAndDisplay" aria-pressed="true"></button>
-          <button type="button" data-section="help" data-copy="controlsHelp" aria-pressed="false"></button>
+          <button type="button" data-section="audio" data-icon="sound" data-copy="soundAndDisplay" aria-pressed="true"></button>
+          <button type="button" data-section="help" data-icon="controls" data-copy="controlsHelp" aria-pressed="false"></button>
         </nav>
         <section class="settings-controls" hidden>
-          <button type="button" class="sound-toggle" data-testid="sound" aria-pressed="true" data-copy="sound"></button>
+          <button type="button" class="sound-toggle" data-testid="sound" data-icon="sound" aria-pressed="true"><span data-copy="sound"></span></button>
           <div class="volume-control">
-            <label for="music-volume" data-copy="musicVolume"></label>
+            <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
             <span id="music-volume-value" aria-hidden="true"></span>
             <input id="music-volume" type="range" min="0" max="100" value="100" data-testid="music-volume">
           </div>
           <div class="volume-control">
-            <label for="effects-volume" data-copy="effectsVolume"></label>
+            <label for="effects-volume" data-icon="sound" data-copy="effectsVolume"></label>
             <span id="effects-volume-value" aria-hidden="true"></span>
             <input id="effects-volume" type="range" min="0" max="100" value="100" data-testid="effects-volume">
           </div>
-          <button type="button" data-testid="fullscreen" data-copy="fullscreen" hidden></button>
-          <button type="button" data-testid="mentor-settings-book">Уроки Семёныча</button>
+          <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
+          <button type="button" data-testid="mentor-settings-book" data-icon="journal">Уроки Семёныча</button>
           <details class="settings-more">
             <summary>Дополнительно</summary>
             <div class="settings-status">
@@ -234,7 +234,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-C4FOJsp3.js","bytes":835949},"style":{"url":"./assets/index-C3B9i99J.css","bytes":258520}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BDLZq6wa.js","bytes":841251},"style":{"url":"./assets/index-B7r0kSVF.css","bytes":289707}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
