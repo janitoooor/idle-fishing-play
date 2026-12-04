@@ -245,7 +245,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Gdp7JVl-.js","bytes":923107},"style":{"url":"./assets/index-qYukOKY9.css","bytes":304519}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BWWAKfB5.js","bytes":923332},"style":{"url":"./assets/index-qYukOKY9.css","bytes":304519}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
@@ -316,7 +316,7 @@ const controlsGame = () => navigator.serviceWorker?.controller?.scriptURL === sc
 const messages = {
   preparing: 'Подготовка игры к запуску без интернета…',
   ready: 'Доступно офлайн',
-  update: 'Обновление готово. Закройте все вкладки игры и откройте её снова.',
+  update: 'Обновление готово для офлайн-режима. Оно применится, когда вы закроете все вкладки игры.',
   unavailable: 'Офлайн-версия недоступна. Откройте игру снова с интернетом.',
 };
 
@@ -331,7 +331,7 @@ function show(next, announce = false) {
   notice.hidden = !announce;
   notice.dataset.visible = String(announce);
   if (announce) {
-    notice.textContent = next === 'update' ? 'Обновление готово' : messages[next];
+    notice.textContent = next === 'update' ? 'Обновление готово для офлайн-режима' : messages[next];
     noticeTimer = setTimeout(() => { notice.hidden = true; }, 5500);
   }
 }
