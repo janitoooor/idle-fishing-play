@@ -89,13 +89,16 @@
             </div>
             <span class="lake-weather sr-only"></span>
           </div>
-          <nav class="hud-pair" data-copy-label="gameMenu">
-            <button type="button" class="tile hud-plate" data-panel="developerFeedback" data-icon="envelope" data-copy-label="developerFeedback" data-testid="open-developer-feedback"></button>
-            <button type="button" class="tile hud-plate" data-panel="settings" data-icon="gear" data-copy-label="settings" data-testid="open-settings"></button>
-            <button type="button" class="tile hud-plate" data-panel="collection" data-icon="journal" data-copy-label="glossary" data-testid="open-glossary"></button>
-            <button class="tile hud-plate" data-panel="lakeMap" data-icon="map" data-copy-label="lakeMap" data-testid="open-lake-map"></button>
-            <button class="tile hud-plate inventory-toggle" data-panel="tackle" data-icon="pack" data-copy-label="inventory" data-testid="open-inventory"></button>
-          </nav>
+          <div class="hud-shortcuts">
+            <button type="button" class="tile hud-plate" data-icon="collapse-shortcuts" data-copy-label="hideGameMenu" data-testid="toggle-hud-menu" aria-expanded="true" aria-controls="hud-menu-buttons"></button>
+            <nav id="hud-menu-buttons" class="hud-pair" data-copy-label="gameMenu">
+              <button type="button" class="tile hud-plate" data-panel="developerFeedback" data-icon="envelope" data-copy-label="developerFeedback" data-testid="open-developer-feedback"></button>
+              <button type="button" class="tile hud-plate" data-panel="settings" data-icon="gear" data-copy-label="settings" data-testid="open-settings"></button>
+              <button type="button" class="tile hud-plate" data-panel="collection" data-icon="journal" data-copy-label="glossary" data-testid="open-glossary"></button>
+              <button class="tile hud-plate" data-panel="lakeMap" data-icon="map" data-copy-label="lakeMap" data-testid="open-lake-map"></button>
+              <button class="tile hud-plate inventory-toggle" data-panel="tackle" data-icon="pack" data-copy-label="inventory" data-testid="open-inventory"></button>
+            </nav>
+          </div>
           <aside class="lake-notices" data-copy-label="messages">
             <p class="snack" id="game-message" data-testid="message" role="status"></p>
             <p class="snack" id="pages-offline-notice" role="status" hidden></p>
@@ -245,7 +248,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BWWAKfB5.js","bytes":923332},"style":{"url":"./assets/index-qYukOKY9.css","bytes":304519}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DiQqxyTx.js","bytes":924964},"style":{"url":"./assets/index-6zlGtevl.css","bytes":304626}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
