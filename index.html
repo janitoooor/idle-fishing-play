@@ -90,11 +90,11 @@
             <span class="lake-weather sr-only"></span>
           </div>
           <nav class="hud-pair" data-copy-label="gameMenu">
-            <button class="tile hud-plate inventory-toggle" data-panel="tackle" data-icon="pack" data-copy-label="inventory" data-testid="open-inventory"></button>
-            <button class="tile hud-plate" data-panel="lakeMap" data-icon="map" data-copy-label="lakeMap" data-testid="open-lake-map"></button>
-            <button type="button" class="tile hud-plate" data-panel="collection" data-icon="journal" data-copy-label="glossary" data-testid="open-glossary"></button>
             <button type="button" class="tile hud-plate" data-panel="developerFeedback" data-icon="envelope" data-copy-label="developerFeedback" data-testid="open-developer-feedback"></button>
             <button type="button" class="tile hud-plate" data-panel="settings" data-icon="gear" data-copy-label="settings" data-testid="open-settings"></button>
+            <button type="button" class="tile hud-plate" data-panel="collection" data-icon="journal" data-copy-label="glossary" data-testid="open-glossary"></button>
+            <button class="tile hud-plate" data-panel="lakeMap" data-icon="map" data-copy-label="lakeMap" data-testid="open-lake-map"></button>
+            <button class="tile hud-plate inventory-toggle" data-panel="tackle" data-icon="pack" data-copy-label="inventory" data-testid="open-inventory"></button>
           </nav>
           <aside class="lake-notices" data-copy-label="messages">
             <p class="snack" id="game-message" data-testid="message" role="status"></p>
@@ -201,41 +201,43 @@
           <button type="button" data-section="audio" data-icon="sound" data-copy="soundAndDisplay" aria-pressed="true"></button>
           <button type="button" data-section="help" data-icon="controls" data-copy="controlsHelp" aria-pressed="false"></button>
         </nav>
-        <section class="settings-controls" hidden>
-          <button type="button" class="sound-toggle" data-testid="sound" data-icon="sound" aria-pressed="true"><span data-copy="sound"></span></button>
-          <div class="volume-control">
-            <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
-            <span id="music-volume-value" aria-hidden="true"></span>
-            <input id="music-volume" type="range" min="0" max="100" value="100" data-testid="music-volume">
-          </div>
-          <div class="volume-control">
-            <label for="effects-volume" data-icon="sound" data-copy="effectsVolume"></label>
-            <span id="effects-volume-value" aria-hidden="true"></span>
-            <input id="effects-volume" type="range" min="0" max="100" value="100" data-testid="effects-volume">
-          </div>
-          <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
-          <button type="button" data-testid="mentor-settings-book" data-icon="journal">Уроки Семёныча</button>
-          <button type="button" data-testid="open-changelog"><span data-copy="changelog"></span><span class="settings-version" data-testid="game-version"></span></button>
-          <p id="pages-offline-status" role="status" hidden></p>
-          <details class="settings-more">
-            <summary>Дополнительно</summary>
-            <div class="settings-status">
-              <span class="weather-note"></span><span class="settings-balance"></span>
+        <div class="dialog-scroll" data-testid="dialog-scroll">
+          <section class="settings-controls" hidden>
+            <button type="button" class="sound-toggle" data-testid="sound" data-icon="sound" aria-pressed="true"><span data-copy="sound"></span></button>
+            <div class="volume-control">
+              <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
+              <span id="music-volume-value" aria-hidden="true"></span>
+              <input id="music-volume" type="range" min="0" max="100" value="100" data-testid="music-volume">
             </div>
-            <button type="button" class="reset-progress" data-testid="reset-progress" aria-controls="reset-confirmation" aria-expanded="false" data-copy="resetProgress"></button>
-          </details>
-          <div id="reset-confirmation" class="reset-confirmation" data-testid="reset-confirmation" role="group" aria-labelledby="reset-note-heading" aria-describedby="reset-warning" hidden>
-            <h3 id="reset-note-heading" data-copy="resetQuestion"></h3>
-            <p id="reset-warning" data-copy-text="resetProgressWarning"></p>
-            <div class="reset-actions">
-              <button type="button" data-testid="cancel-reset" data-copy="cancel"></button>
-              <button type="button" class="reset-progress" data-testid="confirm-reset" data-copy="confirmResetProgress"></button>
+            <div class="volume-control">
+              <label for="effects-volume" data-icon="sound" data-copy="effectsVolume"></label>
+              <span id="effects-volume-value" aria-hidden="true"></span>
+              <input id="effects-volume" type="range" min="0" max="100" value="100" data-testid="effects-volume">
             </div>
-            <p class="reset-feedback" data-testid="reset-feedback" role="status"></p>
-          </div>
-        </section>
+            <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
+            <button type="button" data-testid="mentor-settings-book" data-icon="journal">Уроки Семёныча</button>
+            <button type="button" data-testid="open-changelog"><span data-copy="changelog"></span><span class="settings-version" data-testid="game-version"></span></button>
+            <p id="pages-offline-status" role="status" hidden></p>
+            <details class="settings-more">
+              <summary>Дополнительно</summary>
+              <div class="settings-status">
+                <span class="weather-note"></span><span class="settings-balance"></span>
+              </div>
+              <button type="button" class="reset-progress" data-testid="reset-progress" aria-controls="reset-confirmation" aria-expanded="false" data-copy="resetProgress"></button>
+            </details>
+            <div id="reset-confirmation" class="reset-confirmation" data-testid="reset-confirmation" role="group" aria-labelledby="reset-note-heading" aria-describedby="reset-warning" hidden>
+              <h3 id="reset-note-heading" data-copy="resetQuestion"></h3>
+              <p id="reset-warning" data-copy-text="resetProgressWarning"></p>
+              <div class="reset-actions">
+                <button type="button" data-testid="cancel-reset" data-copy="cancel"></button>
+                <button type="button" class="reset-progress" data-testid="confirm-reset" data-copy="confirmResetProgress"></button>
+              </div>
+              <p class="reset-feedback" data-testid="reset-feedback" role="status"></p>
+            </div>
+          </section>
+          <div class="dialog-content" data-testid="panel-content"></div>
+        </div>
         <button type="button" class="return-to-rod" data-testid="return-to-rod" hidden><span data-copy="returnToRod"></span></button>
-        <div class="dialog-content" data-testid="panel-content"></div>
         <p class="panel-feedback" role="status" data-testid="panel-feedback"></p>
         <div class="commerce-receipt" role="status" aria-atomic="true" data-testid="commerce-receipt"></div>
       </dialog>
@@ -243,7 +245,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-D-d5A9Ut.js","bytes":921302},"style":{"url":"./assets/index-D89IZUZD.css","bytes":305213}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BANmLP5F.js","bytes":921912},"style":{"url":"./assets/index-BAZUvVnN.css","bytes":304541}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
