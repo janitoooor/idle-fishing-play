@@ -245,7 +245,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Cl7kiNxH.js","bytes":941387},"style":{"url":"./assets/index-CsaDDe0W.css","bytes":311469}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DlNKXS14.js","bytes":941628},"style":{"url":"./assets/index-CsaDDe0W.css","bytes":311469}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
@@ -307,16 +307,18 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const status = document.querySelector('#pages-offline-status');
+  <script type="module">const releaseId = "45f6f25399a6b17043a7";
+const status = document.querySelector('#pages-offline-status');
 const notice = document.querySelector('#pages-offline-notice');
 const loading = document.querySelector('#game-loading');
 const script = new URL('service-worker.js', document.baseURI);
 const scope = new URL('./', script).href;
+const home = new URL('index.html', scope).href;
 const controlsGame = () => navigator.serviceWorker?.controller?.scriptURL === script.href;
 const messages = {
   preparing: 'Подготовка игры к запуску без интернета…',
   ready: 'Доступно офлайн',
-  update: 'Обновление готово для офлайн-режима. Оно применится, когда вы закроете все вкладки игры.',
+  cached: 'Без интернета откроется другая версия игры.',
   unavailable: 'Офлайн-версия недоступна. Откройте игру снова с интернетом.',
 };
 
@@ -331,7 +333,7 @@ function show(next, announce = false) {
   notice.hidden = !announce;
   notice.dataset.visible = String(announce);
   if (announce) {
-    notice.textContent = next === 'update' ? 'Обновление готово для офлайн-режима' : messages[next];
+    notice.textContent = messages[next];
     noticeTimer = setTimeout(() => { notice.hidden = true; }, 5500);
   }
 }
@@ -342,22 +344,26 @@ async function prepareOffline() {
     return;
   }
   const serviceWorker = navigator.serviceWorker;
-  const alreadyControlled = controlsGame();
-  show(alreadyControlled ? 'ready' : 'preparing');
 
   // An offline launch can use its existing registration without fetching the worker.
   const existing = await serviceWorker.getRegistration(script.href);
   const registration = existing?.scope === scope ? existing : await serviceWorker.register(script, { updateViaCache: 'none' });
-  let firstInstall = !alreadyControlled && !registration.active;
+  let statusCheck = 0;
 
-  function refreshStatus() {
-    if (registration.waiting && controlsGame()) {
-      show('update', true);
-    } else if (registration.active?.state === 'activated') {
-      show('ready', firstInstall);
-      firstInstall = false;
+  async function refreshStatus() {
+    const check = ++statusCheck;
+    const launch = await caches.match(home, { cacheName: `idle-fishing:${scope}:launch` }).catch(() => undefined);
+    if (check !== statusCheck) return;
+    const cachedId = launch?.headers.get('X-Idle-Fishing-Release');
+    const controlled = controlsGame();
+    if (cachedId === releaseId && controlled) {
+      show('ready', state === 'preparing' || state === 'cached');
+    } else if (registration.installing || (!controlled && (registration.waiting || registration.active))) {
+      show('preparing');
+    } else if (cachedId && controlled) {
+      show('cached');
     } else {
-      show(registration.installing || registration.waiting || registration.active ? 'preparing' : 'unavailable');
+      show('unavailable');
     }
   }
 
@@ -386,7 +392,7 @@ async function prepareOffline() {
 
 function afterGameLoads() {
   void prepareOffline().catch(() => {
-    show(controlsGame() ? 'ready' : 'unavailable');
+    show('unavailable');
     window.addEventListener('online', afterGameLoads, { once: true });
   });
 }
