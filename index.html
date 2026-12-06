@@ -89,9 +89,7 @@
             </div>
           </div>
           <nav id="hud-menu-buttons" class="hud-shortcuts" data-copy-label="gameMenu">
-            <button type="button" class="tile hud-plate" data-panel="developerFeedback" data-icon="envelope" data-copy-label="developerFeedback" data-testid="open-developer-feedback"></button>
             <button type="button" class="tile hud-plate" data-panel="settings" data-icon="gear" data-copy-label="settings" data-testid="open-settings"></button>
-            <button type="button" class="tile hud-plate" data-panel="collection" data-icon="journal" data-copy-label="glossary" data-testid="open-glossary"></button>
             <button class="tile hud-plate" data-panel="lakeMap" data-icon="map" data-copy-label="lakeMap" data-testid="open-lake-map"></button>
             <button class="tile hud-plate inventory-toggle" data-panel="tackle" data-icon="pack" data-copy-label="inventory" data-testid="open-inventory"></button>
           </nav>
@@ -197,6 +195,7 @@
       <dialog class="game-dialog" aria-labelledby="panel-title" data-testid="game-dialog">
         <div class="dialog-header">
           <h2 id="panel-title" tabindex="-1"></h2>
+          <span class="dialog-wallet" data-testid="dialog-wallet"><span data-icon="coin" aria-hidden="true"></span><strong></strong></span>
           <button type="button" class="close-dialog" data-testid="close-dialog" data-copy-label="close">×</button>
         </div>
         <nav class="settings-tabs" data-copy-label="settings" hidden>
@@ -222,12 +221,13 @@
             </label>
             <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
             <button type="button" data-testid="mentor-settings-book" data-icon="journal">Уроки Семёныча</button>
+            <button type="button" data-testid="open-developer-feedback" data-icon="envelope" data-copy="developerFeedback"></button>
             <button type="button" data-testid="open-changelog"><span data-copy="changelog"></span><span class="settings-version" data-testid="game-version"></span></button>
             <p id="pages-offline-status" role="status" hidden></p>
             <details class="settings-more">
               <summary>Дополнительно</summary>
               <div class="settings-status">
-                <span class="weather-note"></span><span class="settings-balance"></span>
+                <span class="weather-note"></span>
               </div>
               <button type="button" class="reset-progress" data-testid="reset-progress" aria-controls="reset-confirmation" aria-expanded="false" data-copy="resetProgress"></button>
             </details>
@@ -251,7 +251,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Bh2z6a-D.js","bytes":1245438},"style":{"url":"./assets/index-CgPPVKpa.css","bytes":314827}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-DSd3yWty.js","bytes":1274485},"style":{"url":"./assets/index-CbVla2GN.css","bytes":318779}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
@@ -313,7 +313,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const releaseId = "fc5ae36e99ad08e15f99";
+  <script type="module">const releaseId = "3cd25ca537a477425638";
 const status = document.querySelector('#pages-offline-status');
 const notice = document.querySelector('#pages-offline-notice');
 const loading = document.querySelector('#game-loading');
