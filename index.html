@@ -35,14 +35,24 @@
         margin: 12px auto 0; padding: 6px 14px; border: 1px solid #a9956c; border-radius: 5px;
         color: inherit; background: #192d27; font: inherit; cursor: pointer;
       }
+      #loading-track { position: relative; margin: 10px 0 0; }
       #game-loading progress {
-        appearance: none; display: block; width: 100%; height: 10px; margin: 10px 0 0;
+        appearance: none; display: block; width: 100%; height: 10px; margin: 0;
         overflow: hidden; border: 1px solid #a9956c; border-radius: 5px; background: #192d27;
       }
-      #game-loading progress[hidden] { display: none; }
       #game-loading progress::-webkit-progress-bar { background: #192d27; }
       #game-loading progress::-webkit-progress-value { background: linear-gradient(#e0c58b,#bd965c); }
       #game-loading progress::-moz-progress-bar { background: linear-gradient(#e0c58b,#bd965c); }
+      #game-loading progress[value]::-webkit-progress-value { background: transparent; }
+      #game-loading progress[value]::-moz-progress-bar { background: transparent; }
+      #loading-fill {
+        position: absolute; inset: 1px; border-radius: 4px; pointer-events: none;
+        background: linear-gradient(#e0c58b,#bd965c);
+        transform: scaleX(var(--loading-fill, 0)); transform-origin: left center;
+        transition: transform 180ms ease-out;
+      }
+      #loading-progress:not([value]) + #loading-fill { display: none; }
+      #loading-track.preparing #loading-fill { transition-duration: 1.6s; }
       #game-loading svg { display: block; width: min(71vw, 265px); height: auto; }
       .loading-wake { stroke: #adbd958a; stroke-linecap: round; fill: none; }
       .loading-lure { animation: lure-drift 1.8s ease-in-out infinite alternate; }
@@ -53,6 +63,7 @@
       @keyframes fish-tail { to { transform: scaleY(.65) rotate(-7deg); } }
       @media (prefers-reduced-motion: reduce) {
         .loading-lure, .loading-fish, .loading-tail { animation: none; }
+        #loading-track #loading-fill { transition: none; }
       }
     </style>
     
@@ -75,7 +86,10 @@
           <circle cx="108" cy="46" r="2" fill="#e9ce86"/>
         </g>
       </svg>
-      <progress id="loading-progress" max="100"><span id="loading-percent" aria-hidden="true" hidden>0%</span></progress>
+      <div id="loading-track">
+        <progress id="loading-progress" max="100" aria-labelledby="loading-stage"></progress>
+        <span id="loading-fill" aria-hidden="true"></span>
+      </div>
       <p id="loading-stage" role="status" hidden></p>
       <button id="loading-retry" type="button" hidden>Повторить</button>
     </div>
@@ -96,7 +110,6 @@
         const stage = document.querySelector('#loading-stage');
         stage.textContent = russian ? 'Загружаем игру' : 'Loading the game';
         stage.hidden = false;
-        document.querySelector('#loading-progress').setAttribute('aria-label', russian ? 'Загрузка файлов игры' : 'Downloading game files');
         document.querySelector('#loading-retry').textContent = russian ? 'Повторить' : 'Try again';
       })();
     </script>
@@ -290,19 +303,20 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-CwB045P_.js","bytes":1510938},"style":{"url":"./assets/index-m5oRNwCP.css","bytes":370689}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-LvBFbQWo.js","bytes":1530176},"style":{"url":"./assets/index-MQMlCypC.css","bytes":381893}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
-const loadingPercent = document.querySelector('#loading-percent');
+const loadingTrack = document.querySelector('#loading-track');
 const totalBytes = startupFiles.script.bytes + startupFiles.style.bytes;
 let receivedBytes = 0;
 
 function countBytes(bytes) {
   receivedBytes += bytes;
-  const percent = Math.floor(receivedBytes * 100 / totalBytes);
+  // The rest of the bar is filled as the game prepares its first frame.
+  const percent = Math.floor(receivedBytes * 70 / totalBytes);
   if (loadingBar.value === percent) return;
   loadingBar.value = percent;
-  loadingPercent.textContent = percent + '%';
+  loadingTrack.style.setProperty('--loading-fill', String(percent / 100));
 }
 
 async function download(file) {
@@ -327,8 +341,7 @@ function showDownloadError() {
   const stage = document.querySelector('#loading-stage');
   stage.textContent = russian ? 'Не удалось загрузить игру' : 'Could not load the game';
   stage.hidden = false;
-  loadingBar.hidden = true;
-  loadingPercent.hidden = true;
+  loadingTrack.hidden = true;
   const retry = document.querySelector('#loading-retry');
   retry.textContent = russian ? 'Повторить' : 'Try again';
   retry.hidden = false;
@@ -337,7 +350,6 @@ function showDownloadError() {
 
 async function loadGame() {
   loadingBar.value = 0;
-  loadingPercent.hidden = false;
   const [code, css] = await Promise.all([download(startupFiles.script), download(startupFiles.style)]);
 
   const style = document.createElement('style');
@@ -356,7 +368,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const releaseId = "230259207e6b467578cf";
+  <script type="module">const releaseId = "fdb753fbca0a150501ae";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
