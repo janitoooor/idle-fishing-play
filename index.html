@@ -207,13 +207,13 @@
           <div class="shore-tools" data-testid="shore-tools">
             <nav class="baits" data-copy-label="baitAndFeedLabel" data-testid="quick-baits"></nav>
             <p class="water-reading" data-testid="water-reading" hidden>
-              <span class="water-reading-cell" data-icon="water-depth">
+              <span class="water-reading-cell" data-icon="water-depth" data-copy-hint="waterDepth" tabindex="0">
                 <span class="sr-only" data-copy="waterDepthReading"></span><span data-water-depth></span>
               </span>
-              <span class="water-reading-cell">
+              <span class="water-reading-cell" data-copy-hint="waterBottom" tabindex="0">
                 <span class="sr-only" data-copy="waterBottomReading"></span><span data-water-bottom></span>
               </span>
-              <span class="water-reading-cell">
+              <span class="water-reading-cell" data-copy-hint="waterBaitPosition" tabindex="0">
                 <span data-water-bait-icon aria-hidden="true"></span>
                 <span class="sr-only" data-water-bait-name></span><span data-water-bait></span>
               </span>
@@ -303,7 +303,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-LvBFbQWo.js","bytes":1530176},"style":{"url":"./assets/index-MQMlCypC.css","bytes":381893}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-tnOMUOBb.js","bytes":1558519},"style":{"url":"./assets/index-KUDUl9DI.css","bytes":391889}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -368,7 +368,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const releaseId = "fdb753fbca0a150501ae";
+  <script type="module">const releaseId = "a9f144d2eacb16d7d241";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
