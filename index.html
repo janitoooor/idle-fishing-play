@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-build-mode="pages">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
@@ -19,13 +19,14 @@
       *, ::backdrop { touch-action: manipulation; }
       #game-loading {
         position: fixed; inset: 0; z-index: 20; display: grid; place-content: center;
-        background: radial-gradient(ellipse at 50% 49%, #416852, transparent 68%), #253e34;
+        background: radial-gradient(ellipse at 50% 49%, #485A42, transparent 68%), #344737;
         color: #f2dfb6; font: 700 20px/1.3 Georgia, serif; text-align: center;
         user-select: none; -webkit-user-select: none;
       }
       #game-loading[hidden] { display: none; }
       .game[inert] { visibility: hidden; }
       #game-loading p { margin: 9px 0 0; }
+      #loading-stage[hidden] { display: none; }
       #loading-retry {
         margin: 12px auto 0; padding: 6px 14px; border: 1px solid #a9956c; border-radius: 5px;
         color: inherit; background: #192d27; font: inherit; cursor: pointer;
@@ -70,10 +71,31 @@
           <circle cx="108" cy="46" r="2" fill="#e9ce86"/>
         </g>
       </svg>
-      <progress id="loading-progress" max="100" aria-label="Загрузка файлов игры"><span id="loading-percent" aria-hidden="true" hidden>0%</span></progress>
-      <p id="loading-stage" role="status">Загружаем игру…</p>
+      <progress id="loading-progress" max="100"><span id="loading-percent" aria-hidden="true" hidden>0%</span></progress>
+      <p id="loading-stage" role="status" hidden></p>
       <button id="loading-retry" type="button" hidden>Повторить</button>
     </div>
+    <script>
+      (() => {
+        const supported = value => {
+          const code = value?.trim().toLowerCase().split(/[-_]/, 1)[0];
+          return code === 'ru' || code === 'en' ? code : undefined;
+        };
+        let saved;
+        try { saved = supported(localStorage.getItem('idle-fishing.language')); } catch {}
+        const root = document.documentElement;
+        const language = saved ?? Array.from(navigator.languages ?? [], supported).find(Boolean)
+          ?? supported(navigator.language) ?? 'en';
+        root.lang = language;
+        if (!saved && root.dataset.buildMode === 'yandex') return;
+        const russian = language === 'ru';
+        const stage = document.querySelector('#loading-stage');
+        stage.textContent = russian ? 'Загружаем игру' : 'Loading the game';
+        stage.hidden = false;
+        document.querySelector('#loading-progress').setAttribute('aria-label', russian ? 'Загрузка файлов игры' : 'Downloading game files');
+        document.querySelector('#loading-retry').textContent = russian ? 'Повторить' : 'Try again';
+      })();
+    </script>
     <main class="game" inert>
       <div class="game-frame">
         <canvas data-testid="game-canvas" tabindex="0" aria-describedby="game-message game-keyboard"></canvas>
@@ -95,7 +117,6 @@
           </nav>
           <aside class="lake-notices" data-copy-label="messages">
             <p class="snack" id="game-message" data-testid="message" role="status"></p>
-            <p class="snack" id="pages-offline-notice" role="status" hidden></p>
             <p class="fishing-tip" data-testid="fishing-tip" role="status" hidden></p>
             <div class="gesture-hints" data-testid="gesture-hints" aria-hidden="true"><span></span><span></span></div>
           </aside>
@@ -117,7 +138,7 @@
         <button class="world-pin" data-building="cafe" data-icon="site-cafe" data-copy-label="cafe" hidden></button>
         <div class="fishing-feedback" aria-hidden="true"></div>
         <footer class="game-footer" hidden>
-          <div class="tackle-status hud-plate" data-testid="tackle-status" role="group" aria-label="Состояние снастей" hidden></div>
+          <div class="tackle-status hud-plate" data-testid="tackle-status" role="group" data-copy-label="tackleStatusLabel" hidden></div>
           <div class="joystick" data-testid="joystick" role="group" data-copy-label="joystick" hidden><i aria-hidden="true"></i><svg class="stick-arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9l5 7H45z M91 50l-7 5V45z M50 91l-5-7h10z M9 50l7-5v10z" fill="#d2bc91"/></svg></div>
           <div class="cast-distance" hidden>
             <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" aria-controls="distance-track" aria-expanded="false">
@@ -159,7 +180,7 @@
             <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
           </div>
           <div class="shore-tools" data-testid="shore-tools">
-            <nav class="baits" aria-label="Наживки и прикормки" data-testid="quick-baits"></nav>
+            <nav class="baits" data-copy-label="baitAndFeedLabel" data-testid="quick-baits"></nav>
             <p class="water-reading" data-testid="water-reading" hidden>
               <span class="water-reading-cell" data-icon="water-depth">
                 <span class="sr-only" data-copy="waterDepthReading"></span><span data-water-depth></span>
@@ -175,7 +196,6 @@
           </div>
           <div class="fight-dock">
             <section class="fishing-meters" data-testid="fishing-meters" hidden>
-              <p class="fight-contact-hint hud-plate" data-testid="fight-contact-hint" role="status" hidden></p>
               <div class="load-reading hud-plate">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V6a3 3 0 1 1 6 0v1M7 8h10l4 12H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                 <label class="sr-only" for="tension" data-copy="load"></label>
@@ -204,6 +224,13 @@
         </nav>
         <div class="dialog-scroll" data-testid="dialog-scroll">
           <section class="settings-controls" hidden>
+            <label class="game-language">
+              <span id="game-language-label" data-icon="globe" data-copy="language"></span>
+              <select data-testid="game-language" id="game-language" aria-labelledby="game-language-label">
+                <option value="ru" lang="ru">Русский</option>
+                <option value="en" lang="en">English</option>
+              </select>
+            </label>
             <button type="button" class="sound-toggle" data-testid="sound" data-icon="sound" aria-pressed="true"><span data-copy="sound"></span></button>
             <div class="volume-control">
               <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
@@ -220,12 +247,12 @@
               <span data-copy="fishingTips"></span>
             </label>
             <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
-            <button type="button" data-testid="mentor-settings-book" data-icon="journal">Уроки Семёныча</button>
+            <button type="button" data-testid="mentor-settings-book" data-icon="journal" data-copy="mentorLessons"></button>
             <button type="button" data-testid="open-developer-feedback" data-icon="envelope" data-copy="developerFeedback"></button>
             <button type="button" data-testid="open-changelog"><span data-copy="changelog"></span><span class="settings-version" data-testid="game-version"></span></button>
             <p id="pages-offline-status" role="status" hidden></p>
             <details class="settings-more">
-              <summary>Дополнительно</summary>
+              <summary data-copy="advancedSettings"></summary>
               <div class="settings-status">
                 <span class="weather-note"></span>
               </div>
@@ -251,7 +278,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-C79TWZpc.js","bytes":1346811},"style":{"url":"./assets/index-CBDDPZuU.css","bytes":347940}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Dv9_QrHw.js","bytes":1492038},"style":{"url":"./assets/index-iL7D0wAV.css","bytes":355361}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
@@ -284,10 +311,14 @@ async function download(file) {
 }
 
 function showDownloadError() {
-  document.querySelector('#loading-stage').textContent = 'Не удалось загрузить игру';
+  const russian = document.documentElement.lang === 'ru';
+  const stage = document.querySelector('#loading-stage');
+  stage.textContent = russian ? 'Не удалось загрузить игру' : 'Could not load the game';
+  stage.hidden = false;
   loadingBar.hidden = true;
   loadingPercent.hidden = true;
   const retry = document.querySelector('#loading-retry');
+  retry.textContent = russian ? 'Повторить' : 'Try again';
   retry.hidden = false;
   retry.onclick = () => location.reload();
 }
@@ -313,9 +344,9 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const releaseId = "ed3eedde332133a208ca";
+  <script type="module">const releaseId = "800e9141bf63bf79b5c0";
 const status = document.querySelector('#pages-offline-status');
-const notice = document.querySelector('#pages-offline-notice');
+const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
 const script = new URL('service-worker.js', document.baseURI);
 const scope = new URL('./', script).href;
@@ -329,18 +360,13 @@ const messages = {
 };
 
 let state;
-let noticeTimer;
 function show(next, announce = false) {
   if (state === next) return;
   state = next;
   status.hidden = false;
   status.textContent = messages[next];
-  clearTimeout(noticeTimer);
-  notice.hidden = !announce;
-  notice.dataset.visible = String(announce);
   if (announce) {
-    notice.textContent = messages[next];
-    noticeTimer = setTimeout(() => { notice.hidden = true; }, 5500);
+    game.dispatchEvent(new CustomEvent('offline-status-notice', { detail: messages[next] }));
   }
 }
 
