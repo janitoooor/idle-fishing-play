@@ -15,13 +15,17 @@
       }
     </script>
     <style>
+      html, body, dialog, [popover] {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
       /* Keep double taps inside the game, including loading and top-layer dialogs. */
       *, ::backdrop { touch-action: manipulation; }
       #game-loading {
         position: fixed; inset: 0; z-index: 20; display: grid; place-content: center;
         background: radial-gradient(ellipse at 50% 49%, #485A42, transparent 68%), #344737;
         color: #f2dfb6; font: 700 20px/1.3 Georgia, serif; text-align: center;
-        user-select: none; -webkit-user-select: none;
       }
       #game-loading[hidden] { display: none; }
       .game[inert] { visibility: hidden; }
@@ -102,12 +106,20 @@
         <div class="shore-zone-notice" data-testid="shore-zone-notice" role="status" aria-atomic="true"></div>
         <button type="button" class="cast-clip-marker" data-testid="cast-clip-marker" data-icon="cast-clip" data-copy-label="castClipRecast" hidden></button>
         <header class="hud-top" hidden>
-          <div class="lake-status hud-plate" data-testid="lake-status">
-            <div class="hud-level"><button type="button" class="mentor-toggle" data-testid="mentor-toggle" aria-expanded="false"></button><span class="xp-earned" data-testid="xp-earned" role="status" hidden></span></div>
-            <progress class="hud-xp" data-testid="hud-experience" data-copy-label="nextLevelProgress" max="100" value="0"></progress>
-            <div class="lake-clock">
-              <span class="lake-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 5v5l3 2"/></svg><time></time><button type="button" class="lake-weather" data-icon="weather-clear" data-item-hint-on-click data-item-hint-below></button></span>
-              <p class="coin-badge"><span class="coin-mark" data-icon="coin" aria-hidden="true"></span><span data-testid="coins"></span><span class="coin-float" hidden></span></p>
+          <div class="lake-status" data-testid="lake-status">
+            <div class="lake-status-content hud-plate">
+              <div class="hud-level">
+                <button type="button" class="hud-profile" data-panel="profile" data-testid="open-profile" aria-haspopup="dialog" aria-controls="game-dialog">
+                  <img src="./assets/angler-profile-DF8XbVkE.jpg" alt="" width="44" height="44">
+                  <span data-testid="hud-level" data-fit-label="line"></span>
+                </button>
+                <span class="xp-earned" data-testid="xp-earned" role="status" hidden></span>
+              </div>
+              <progress class="hud-xp" data-testid="hud-experience" data-copy-label="nextLevelProgress" max="100" value="0"></progress>
+              <div class="lake-clock">
+                <span class="lake-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 5v5l3 2"/></svg><time></time><button type="button" class="lake-weather" data-icon="weather-clear" data-item-hint-on-click data-item-hint-below></button></span>
+                <p class="coin-badge"><span class="coin-mark" data-icon="coin" aria-hidden="true"></span><span data-testid="coins"></span><span class="coin-float" hidden></span></p>
+              </div>
             </div>
           </div>
           <nav id="hud-menu-buttons" class="hud-shortcuts" data-copy-label="gameMenu">
@@ -142,10 +154,10 @@
           <div class="joystick" data-testid="joystick" role="group" data-copy-label="joystick" hidden><i aria-hidden="true"></i><svg class="stick-arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9l5 7H45z M91 50l-7 5V45z M50 91l-5-7h10z M9 50l7-5v10z" fill="#d2bc91"/></svg></div>
           <div class="cast-distance" hidden>
             <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" aria-controls="distance-track" aria-expanded="false">
-              <span class="quick-value"></span>
+              <span class="quick-value" data-fit-label="line"></span>
             </button>
             <button type="button" class="tile hud-plate distance-toggle" data-testid="distance-toggle" data-icon="ruler" aria-controls="distance-track" aria-expanded="false">
-              <span class="quick-value"></span>
+              <span class="quick-value" data-fit-label="line"></span>
             </button>
             <div id="distance-track" class="distance-track quick-ruler" hidden>
               <span class="ruler-value" aria-hidden="true"></span>
@@ -164,7 +176,7 @@
             <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
             <div class="drag-control" data-testid="drag-control" hidden>
               <button type="button" class="tile hud-plate drag-toggle" data-testid="drag-toggle" data-icon="drag" aria-controls="drag-panel" aria-expanded="false">
-                <span class="quick-value" data-testid="drag-reading"></span>
+                <span class="quick-value" data-testid="drag-reading" data-fit-label="line"></span>
               </button>
               <section id="drag-panel" data-testid="drag-panel" data-copy-label="drag" hidden>
                 <div class="drag-scale quick-ruler" data-testid="drag-scale">
@@ -176,8 +188,8 @@
                 <button type="button" class="tile hud-plate drag-lock" data-testid="drag-lock" data-icon="unlock" data-copy-label="dragLock"></button>
               </section>
             </div>
-            <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip"></span></button>
-            <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag"></span></button>
+            <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip" data-fit-label="line"></span></button>
+            <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag" data-fit-label="line"></span></button>
           </div>
           <div class="shore-tools" data-testid="shore-tools">
             <nav class="baits" data-copy-label="baitAndFeedLabel" data-testid="quick-baits"></nav>
@@ -202,7 +214,7 @@
                 <div class="load-track"><meter class="sr-only" id="tension" min="0" max="1" high="0.88" optimum="0" value="0"></meter><i aria-hidden="true"></i></div>
                 <span class="load-value"><span id="load-status"></span></span>
               </div>
-              <div class="reading hud-plate"><span id="line-reading"><span></span></span>
+              <div class="reading hud-plate"><span id="line-reading"><span></span><span id="spool-end" data-copy="spoolEnd" data-fit-label="line" hidden></span></span>
                 <span id="distance-reading" data-icon="fish-distance"><span></span></span></div>
             </section>
           </div>
@@ -212,7 +224,7 @@
           <span data-testid="location"></span><span data-testid="equipped"></span><span id="game-keyboard"></span>
         </div>
       </div>
-      <dialog class="game-dialog" aria-labelledby="panel-title" data-testid="game-dialog">
+      <dialog id="game-dialog" class="game-dialog" aria-labelledby="panel-title" data-testid="game-dialog">
         <div class="dialog-header">
           <h2 id="panel-title" tabindex="-1"></h2>
           <span class="dialog-wallet" data-testid="dialog-wallet"><span data-icon="coin" aria-hidden="true"></span><strong></strong></span>
@@ -278,7 +290,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-Dv9_QrHw.js","bytes":1492038},"style":{"url":"./assets/index-iL7D0wAV.css","bytes":355361}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-CwB045P_.js","bytes":1510938},"style":{"url":"./assets/index-m5oRNwCP.css","bytes":370689}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingPercent = document.querySelector('#loading-percent');
@@ -344,7 +356,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const releaseId = "800e9141bf63bf79b5c0";
+  <script type="module">const releaseId = "230259207e6b467578cf";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
