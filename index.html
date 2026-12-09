@@ -202,7 +202,12 @@
               </section>
             </div>
             <button type="button" class="tile hud-plate cast-clip" data-testid="cast-clip" data-icon="cast-clip" aria-pressed="false" hidden><span data-copy="castClip" data-fit-label="line"></span></button>
-            <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net"><span data-copy="bag" data-fit-label="line"></span></button>
+            <div class="keepnet-control">
+              <button class="tile hud-plate keepnet" data-panel="bag" data-testid="open-bag" data-icon="net" aria-controls="find-keepnet" aria-expanded="false"><span data-copy="bag" data-fit-label="line"></span></button>
+              <button type="button" class="keepnet-finder" id="find-keepnet" data-testid="find-keepnet" data-copy-label="walkToKeepnet" hidden>
+                <span class="hud-plate" data-icon="map-destination"></span>
+              </button>
+            </div>
           </div>
           <div class="shore-tools" data-testid="shore-tools">
             <nav class="baits" data-copy-label="baitAndFeedLabel" data-testid="quick-baits"></nav>
@@ -226,9 +231,15 @@
                 <label class="sr-only" for="tension" data-copy="load"></label>
                 <div class="load-track"><meter class="sr-only" id="tension" min="0" max="1" high="0.88" optimum="0" value="0"></meter><i aria-hidden="true"></i></div>
                 <span class="load-value"><span id="load-status"></span></span>
+                <button type="button" class="load-help" data-testid="fight-load-help" data-copy-label="load" data-copy-hint="fightLoadHint" data-item-hint-on-click></button>
               </div>
-              <div class="reading hud-plate"><span id="line-reading"><span></span><span id="spool-end" data-copy="spoolEnd" data-fit-label="line" hidden></span></span>
-                <span id="distance-reading" data-icon="fish-distance"><span></span></span></div>
+              <div class="reading hud-plate">
+                <button type="button" id="fish-at-bottom" data-icon="fish-at-bottom" data-copy-hint="fishAtBottom" data-item-hint-on-click hidden>
+                  <span class="sr-only" data-copy="fishAtBottom"></span>
+                </button>
+                <button type="button" id="line-reading" data-item-hint-on-click><span></span><span id="spool-end" data-copy="spoolEnd" data-fit-label="line" hidden></span></button>
+                <button type="button" id="distance-reading" data-icon="fish-distance" data-item-hint-on-click><span></span></button>
+              </div>
             </section>
           </div>
         </footer>
@@ -303,7 +314,7 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-tnOMUOBb.js","bytes":1558519},"style":{"url":"./assets/index-KUDUl9DI.css","bytes":391889}};
+  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BRdhBAxP.js","bytes":1623650},"style":{"url":"./assets/index-CHe2KFfA.css","bytes":394378}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -368,7 +379,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 </script>
-  <script type="module">const releaseId = "a9f144d2eacb16d7d241";
+  <script type="module">const releaseId = "43378646b573ca892909";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
