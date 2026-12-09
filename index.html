@@ -30,6 +30,7 @@
       #game-loading[hidden] { display: none; }
       .game[inert] { visibility: hidden; }
       #game-loading p { margin: 9px 0 0; }
+      #loading-stage { max-width: min(32ch, calc(100vw - 32px)); justify-self: center; }
       #loading-stage[hidden] { display: none; }
       #loading-retry {
         margin: 12px auto 0; padding: 6px 14px; border: 1px solid #a9956c; border-radius: 5px;
@@ -53,7 +54,7 @@
       }
       #loading-progress:not([value]) + #loading-fill { display: none; }
       #loading-track.preparing #loading-fill { transition-duration: 1.6s; }
-      #game-loading svg { display: block; width: min(71vw, 265px); height: auto; }
+      #game-loading svg { display: block; width: min(71vw, 265px); height: auto; justify-self: center; }
       .loading-wake { stroke: #adbd958a; stroke-linecap: round; fill: none; }
       .loading-lure { animation: lure-drift 1.8s ease-in-out infinite alternate; }
       .loading-fish { animation: fish-follow 1.8s ease-in-out infinite alternate; }
@@ -278,10 +279,19 @@
               <span id="effects-volume-value" aria-hidden="true"></span>
               <input id="effects-volume" type="range" min="0" max="100" value="100" data-testid="effects-volume">
             </div>
-            <label class="fishing-tip-setting">
-              <input type="checkbox" data-testid="fishing-tips" checked>
-              <span data-copy="fishingTips"></span>
-            </label>
+            <div class="gameplay-preferences">
+              <label class="fishing-tip-setting">
+                <input type="checkbox" data-testid="fishing-tips" checked>
+                <span data-copy="fishingTips"></span>
+              </label>
+              <div id="analytics-setting" data-testid="analytics-setting" hidden>
+                <label class="fishing-tip-setting">
+                  <input type="checkbox" data-testid="analytics-consent" aria-describedby="analytics-description">
+                  <span data-copy="analyticsConsent"></span>
+                </label>
+                <p id="analytics-description" data-copy-text="analyticsDescription"></p>
+              </div>
+            </div>
             <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
             <button type="button" data-testid="mentor-settings-book" data-icon="journal" data-copy="mentorLessons"></button>
             <button type="button" data-testid="open-developer-feedback" data-icon="envelope" data-copy="developerFeedback"></button>
@@ -314,7 +324,24 @@
         <p id="rotate-message" data-copy="rotatePortrait"></p>
       </dialog>
     </main>
-  <script type="module">const startupFiles = {"script":{"url":"./assets/index-BRdhBAxP.js","bytes":1623650},"style":{"url":"./assets/index-CHe2KFfA.css","bytes":394378}};
+  <script type="module">
+const officialGame = new URL('https://janitoooor.github.io/idle-fishing-play/');
+const isOfficialAddress = location.origin === officialGame.origin
+  && (location.pathname === officialGame.pathname || location.pathname === officialGame.pathname + 'index.html');
+
+if (!isOfficialAddress) {
+  const link = document.createElement('a');
+  link.href = officialGame.href;
+  link.textContent = document.documentElement.lang === 'ru'
+    ? 'Открыть официальную игру'
+    : 'Play the official game';
+  link.style.cssText = 'color: inherit; padding: 12px 16px';
+  document.querySelector('.game').remove();
+  document.querySelector('#game-loading').replaceChildren(link);
+}
+
+if (isOfficialAddress) {
+const startupFiles = {"script":{"url":"./assets/index-BCw-pkKa.js","bytes":1679573},"style":{"url":"./assets/index-DKVWzEop.css","bytes":395667}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -378,8 +405,8 @@ async function loadGame() {
 }
 
 void loadGame().catch(showDownloadError);
-</script>
-  <script type="module">const releaseId = "43378646b573ca892909";
+
+const releaseId = "3eb46aba17e47dca8214";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
@@ -473,6 +500,8 @@ if (loading.hidden) {
     afterGameLoads();
   });
   observer.observe(loading, { attributeFilter: ['hidden'] });
+}
+
 }
 </script>
   </body>
