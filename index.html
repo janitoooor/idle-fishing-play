@@ -132,16 +132,18 @@
         position: absolute; width: 1px; height: 1px; overflow: hidden;
         clip-path: inset(50%); white-space: nowrap;
       }
-      #loading-retry {
+      .loading-feedback { color: #293928; background: #efe1bf; padding: 8px; max-height: 60dvh; overflow: auto; }
+      #game-loading:has(.loading-feedback) .loading-brand { display: none; }
+      .loading-action {
         margin: 16px auto 0; padding: 6px 16px; min-height: 44px; max-width: 100%;
         border: 1px solid #bca477; border-radius: 5px;
         color: #293928; background: #efe1bf; font: 600 16px/1.35 var(--font-ui); cursor: pointer;
       }
       @media (hover: hover) and (pointer: fine) {
-        #loading-retry:hover { background: var(--action-hover, #e6edcf); }
+        .loading-action:hover { background: var(--action-hover, #e6edcf); }
       }
-      #loading-retry:active { background: var(--action-pressed, #d3e2b9); }
-      #loading-retry:focus-visible { outline: 2px solid #f2ce7c; outline-offset: 3px; }
+      .loading-action:active { background: var(--action-pressed, #d3e2b9); }
+      .loading-action:focus-visible { outline: 2px solid #f2ce7c; outline-offset: 3px; }
       #loading-track { position: relative; width: min(52vw, 240px); margin: auto; }
       #game-loading progress {
         appearance: none; display: block; width: 100%; height: 3px; margin: 0;
@@ -200,7 +202,7 @@
           <span id="loading-fill" aria-hidden="true"></span>
         </div>
         <p id="loading-stage" role="status" hidden></p>
-        <button id="loading-retry" type="button" hidden>Повторить</button>
+        <button id="loading-retry" class="loading-action" type="button" hidden>Повторить</button>
       </div>
     </div>
     <script>
@@ -481,7 +483,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-BirJEl2z.js","bytes":1858504},"style":{"url":"./assets/index-CpkKcfap.css","bytes":427499}};
+const startupFiles = {"script":{"url":"./assets/index-Cn7z1V6p.js","bytes":1870254},"style":{"url":"./assets/index-CEWuhhJz.css","bytes":427347}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -546,7 +548,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "1d7cfbefed8bb4a3778a";
+const releaseId = "2b8d6952b3b6bde95b09";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
