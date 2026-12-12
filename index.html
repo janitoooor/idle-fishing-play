@@ -150,21 +150,24 @@
         overflow: hidden; border: 0; border-radius: 2px; background: #52675a;
       }
       #game-loading progress::-webkit-progress-bar { background: #52675a; }
-      #game-loading progress::-webkit-progress-value { background: #edcb8c; }
-      #game-loading progress::-moz-progress-bar { background: #edcb8c; }
-      #game-loading progress[value]::-webkit-progress-value { background: transparent; }
-      #game-loading progress[value]::-moz-progress-bar { background: transparent; }
+      #game-loading progress::-webkit-progress-value { background: transparent; }
+      #game-loading progress::-moz-progress-bar { background: transparent; }
       #loading-fill {
         position: absolute; inset: 0; border-radius: 2px; pointer-events: none;
         background: #edcb8c;
-        transform: scaleX(var(--loading-fill, 0)); transform-origin: left center;
-        transition: transform 180ms ease-out;
+        width: calc(100% * var(--loading-fill, 0));
+        transition: width 180ms linear;
       }
-      #loading-progress:not([value]) + #loading-fill { display: none; }
-      #loading-track.preparing #loading-fill { transition-duration: 1.6s; }
-      #loading-track.complete #loading-fill { transition: none; }
+      #loading-track.preparing #loading-fill {
+        width: 100%; transition: none;
+        transform-origin: left center; transform: scaleX(var(--loading-fill));
+      }
       @media (prefers-reduced-motion: no-preference) {
+        #loading-track.preparing:not(.complete) #loading-fill { animation: loading-prepare 1.2s linear; }
         #game-loading[data-art="ready"] .loading-fish-tail { animation: loading-tail 2.05s ease-in-out infinite; }
+      }
+      @keyframes loading-prepare {
+        from { transform: scaleX(var(--download-end)); }
       }
       @keyframes loading-tail {
         0%, 100% { transform: rotate(0) scaleX(1); }
@@ -198,7 +201,7 @@
       </div>
       <div class="loading-controls">
         <div id="loading-track">
-          <progress id="loading-progress" max="100" aria-labelledby="loading-stage"></progress>
+          <progress id="loading-progress" max="100" value="0" aria-labelledby="loading-stage"></progress>
           <span id="loading-fill" aria-hidden="true"></span>
         </div>
         <p id="loading-stage" role="status" hidden></p>
@@ -414,12 +417,12 @@
             <div class="volume-control">
               <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
               <span id="music-volume-value" aria-hidden="true"></span>
-              <input id="music-volume" type="range" min="0" max="100" value="100" data-testid="music-volume">
+              <input id="music-volume" type="range" min="0" max="100" value="70" data-testid="music-volume">
             </div>
             <div class="volume-control">
               <label for="effects-volume" data-icon="sound" data-copy="effectsVolume"></label>
               <span id="effects-volume-value" aria-hidden="true"></span>
-              <input id="effects-volume" type="range" min="0" max="100" value="100" data-testid="effects-volume">
+              <input id="effects-volume" type="range" min="0" max="100" value="80" data-testid="effects-volume">
             </div>
             <div class="gameplay-preferences">
               <label class="fishing-tip-setting">
@@ -428,10 +431,9 @@
               </label>
               <div id="analytics-setting" data-testid="analytics-setting" hidden>
                 <label class="fishing-tip-setting">
-                  <input type="checkbox" data-testid="analytics-consent" aria-describedby="analytics-description">
+                  <input type="checkbox" data-testid="analytics-consent">
                   <span data-copy="analyticsConsent"></span>
                 </label>
-                <p id="analytics-description" data-copy-text="analyticsDescription"></p>
               </div>
             </div>
             <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
@@ -483,7 +485,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-Cn7z1V6p.js","bytes":1870254},"style":{"url":"./assets/index-CEWuhhJz.css","bytes":427347}};
+const startupFiles = {"script":{"url":"./assets/index-BgouAvSj.js","bytes":1879365},"style":{"url":"./assets/index-tpp2Fut9.css","bytes":428471}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -529,7 +531,6 @@ function showDownloadError() {
 }
 
 async function loadGame() {
-  loadingBar.value = 0;
   const [code, css] = await Promise.all([download(startupFiles.script), download(startupFiles.style)]);
 
   const style = document.createElement('style');
@@ -548,7 +549,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "2b8d6952b3b6bde95b09";
+const releaseId = "0bab07fd7088975ebbc9";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
