@@ -396,8 +396,8 @@
           <button type="button" class="close-dialog" data-testid="close-dialog" data-copy-label="close">×</button>
         </div>
         <nav class="settings-tabs" data-copy-label="settings" hidden>
-          <button type="button" data-section="audio" data-icon="sound" data-copy="soundAndDisplay" aria-pressed="true"></button>
-          <button type="button" data-section="help" data-icon="controls" data-copy="controlsHelp" aria-pressed="false"></button>
+          <button type="button" data-section="audio" data-icon="settings-sound" aria-pressed="true"><span data-copy="soundAndDisplay"></span></button>
+          <button type="button" data-section="help" data-icon="settings-controls" aria-pressed="false"><span data-copy="controlsHelp"></span></button>
         </nav>
         <div class="dialog-scroll" data-testid="dialog-scroll">
           <section class="settings-controls" hidden>
@@ -408,7 +408,7 @@
                 <option value="en" lang="en">English</option>
               </select>
             </label>
-            <button type="button" class="sound-toggle" data-testid="sound" data-icon="sound" aria-pressed="true"><span data-copy="sound"></span></button>
+            <button type="button" class="sound-toggle" data-testid="sound" data-icon="settings-sound" aria-pressed="true"><span data-copy="sound"></span></button>
             <div class="volume-control">
               <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
               <span id="music-volume-value" aria-hidden="true"></span>
@@ -444,32 +444,29 @@
                 <p data-testid="consent-warning" role="status" hidden></p>
               </div>
             </div>
-            <button type="button" data-testid="fullscreen" data-icon="fullscreen" hidden><span data-copy="fullscreen"></span></button>
-            <button type="button" data-testid="mentor-settings-book" data-icon="journal" data-copy="mentorLessons"></button>
-            <button type="button" data-testid="open-developer-feedback" data-icon="envelope" data-copy="developerFeedback"></button>
-            <button type="button" data-testid="open-changelog"><span data-copy="changelog"></span><span class="settings-version" data-testid="game-version"></span></button>
+            <button type="button" class="settings-action" data-testid="mentor-settings-book" data-icon="journal"><span data-copy="mentorLessons"></span></button>
+            <button type="button" class="settings-action" data-testid="open-developer-feedback" data-icon="settings-mail"><span data-copy="developerFeedback"></span></button>
+            <button type="button" class="settings-action" data-testid="open-changelog" data-icon="settings-news"><span data-copy="changelog"></span><span class="settings-version" data-testid="game-version"></span></button>
             <p id="pages-offline-status" role="status" hidden></p>
-            <details class="settings-more">
-              <summary data-copy="advancedSettings"></summary>
-              <div class="settings-status">
-                <span class="weather-note"></span>
-              </div>
-              <button type="button" class="reset-progress" data-testid="reset-progress" aria-controls="reset-confirmation" aria-expanded="false" data-copy="resetProgress"></button>
-            </details>
-            <div id="reset-confirmation" class="reset-confirmation" data-testid="reset-confirmation" role="group" aria-labelledby="reset-note-heading" aria-describedby="reset-warning" hidden>
-              <h3 id="reset-note-heading" data-copy="resetQuestion"></h3>
-              <p id="reset-warning" data-copy-text="resetProgressWarning"></p>
-              <div class="reset-actions">
-                <button type="button" data-testid="cancel-reset" data-copy="cancel"></button>
-                <button type="button" class="reset-progress" data-testid="confirm-reset" data-copy="confirmResetProgress"></button>
-              </div>
-              <p class="reset-feedback" data-testid="reset-feedback" role="status"></p>
-            </div>
+            <button type="button" class="settings-action reset-progress" data-testid="reset-progress" data-icon="settings-bin" aria-haspopup="dialog" aria-controls="reset-confirmation"><span data-copy="resetProgress"></span></button>
           </section>
           <div class="dialog-content" data-testid="panel-content"></div>
         </div>
         <button type="button" class="return-to-rod" data-testid="return-to-rod" hidden><span data-copy="returnToRod"></span></button>
         <p class="panel-feedback snack" role="status" aria-atomic="true" data-testid="panel-feedback"></p>
+      </dialog>
+      <dialog id="reset-confirmation" class="mentor-book analytics-prompt" data-testid="reset-confirmation" aria-labelledby="reset-note-heading" aria-describedby="reset-warning">
+        <h2 id="reset-note-heading" data-copy="resetQuestion"></h2>
+        <p id="reset-warning" data-copy-text="resetProgressWarning"></p>
+        <label for="reset-word" data-copy-text="resetInstruction"></label>
+        <div class="reset-field" data-icon="settings-check">
+          <input type="text" id="reset-word" data-testid="reset-word" aria-describedby="reset-feedback" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+        </div>
+        <div class="reset-feedback" id="reset-feedback" data-testid="reset-feedback" role="status"></div>
+        <footer>
+          <button type="button" data-testid="cancel-reset" data-icon="settings-back"><span data-copy="cancel"></span></button>
+          <button type="button" data-testid="confirm-reset" data-icon="settings-bin" disabled><span data-copy="confirmResetProgress"></span></button>
+        </footer>
       </dialog>
       <dialog class="save-recovery" data-testid="save-recovery" aria-labelledby="save-recovery-title" aria-describedby="save-recovery-note">
         <h2 id="save-recovery-title"></h2>
@@ -497,7 +494,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-ByX7sxc5.js","bytes":1966200},"style":{"url":"./assets/index-CO2_6cqY.css","bytes":446869}};
+const startupFiles = {"script":{"url":"./assets/index-O0CIIvHf.js","bytes":1972932},"style":{"url":"./assets/index-BkBSZ5-2.css","bytes":446317}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -561,7 +558,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "3b53e733bedc9d9be485";
+const releaseId = "bb350864153a49f55e69";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
