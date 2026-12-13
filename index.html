@@ -358,9 +358,11 @@
             </div>
           </div>
           <div class="hud-readouts">
-            <div class="tackle-status hud-plate" data-testid="tackle-status" role="group" data-copy-label="tackleStatusLabel" hidden>
-              <div class="tackle-parts"></div>
-              <button type="button" id="distance-reading" data-icon="fish-pickup" data-copy-label="groundPickup" data-copy-hint="groundPickup" data-item-hint-on-click hidden></button>
+            <div class="tackle-room">
+              <div class="tackle-status hud-plate" data-testid="tackle-status" role="group" data-copy-label="tackleStatusLabel" hidden>
+                <div class="tackle-parts"></div>
+                <button type="button" id="distance-reading" data-icon="fish-pickup" data-copy-label="groundPickup" data-copy-hint="groundPickup" data-item-hint-on-click hidden></button>
+              </div>
             </div>
             <div class="shore-tools" data-testid="shore-tools">
               <nav class="baits" data-copy-label="baitAndFeedLabel" data-testid="quick-baits"></nav>
@@ -469,7 +471,7 @@
           <div class="dialog-content" data-testid="panel-content"></div>
         </div>
         <button type="button" class="return-to-rod" data-testid="return-to-rod" hidden><span data-copy="returnToRod"></span></button>
-        <p class="panel-feedback" role="status" data-testid="panel-feedback"></p>
+        <p class="panel-feedback snack" role="status" aria-atomic="true" data-testid="panel-feedback"></p>
         <div class="commerce-receipt" role="status" aria-atomic="true" data-testid="commerce-receipt"></div>
       </dialog>
       <dialog class="save-recovery" data-testid="save-recovery" aria-labelledby="save-recovery-title" aria-describedby="save-recovery-note">
@@ -498,7 +500,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-BQw09ZHk.js","bytes":1893033},"style":{"url":"./assets/index-0TdVEnVH.css","bytes":438920}};
+const startupFiles = {"script":{"url":"./assets/index-BImXIoIo.js","bytes":1936955},"style":{"url":"./assets/index-BOq5Zj_9.css","bytes":446457}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -562,7 +564,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "ef6d96660e761ec945c5";
+const releaseId = "acad664517cccf531451";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
