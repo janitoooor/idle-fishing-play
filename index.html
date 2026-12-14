@@ -159,7 +159,8 @@
         transform-origin: left center; transform: scaleX(var(--loading-fill));
       }
       @media (prefers-reduced-motion: no-preference) {
-        #loading-track.preparing:not(.complete) #loading-fill { animation: loading-prepare 1.2s linear; }
+        #loading-track.preparing:not(.checking) #loading-fill { animation: loading-prepare 1.2s linear; }
+        #loading-track.preparing.complete #loading-fill { transition: transform 120ms ease-out; }
       }
       @keyframes loading-prepare {
         from { transform: scaleX(var(--download-end)); }
@@ -251,7 +252,7 @@
             <div class="lake-status-content hud-plate">
               <div class="hud-level">
                 <button type="button" class="hud-profile" data-panel="profile" data-testid="open-profile" aria-haspopup="dialog" aria-controls="game-dialog">
-                  <img src="./assets/angler-profile-DF8XbVkE.jpg" alt="" width="44" height="44">
+                  <img src="./assets/angler-profile-CRpeGivf.jpg" alt="" width="44" height="44">
                   <span data-testid="hud-level" data-fit-label="line"></span>
                 </button>
               </div>
@@ -472,6 +473,7 @@
         <h2 id="save-recovery-title"></h2>
         <p id="save-recovery-note" role="status"></p>
         <button type="button" data-testid="retry-save" autofocus></button>
+        <button type="button" data-testid="continue-unsaved"></button>
       </dialog>
       <dialog class="rotation-prompt" data-testid="rotation-prompt" aria-labelledby="rotate-message">
         <p id="rotate-message" data-copy="rotatePortrait"></p>
@@ -494,7 +496,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-DnycJjhg.js","bytes":1975602},"style":{"url":"./assets/index-DBv11VGq.css","bytes":448829}};
+const startupFiles = {"script":{"url":"./assets/index-2HMtrfxG.js","bytes":2015536},"style":{"url":"./assets/index-BxWo_VcV.css","bytes":494864}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -558,7 +560,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "784333b544ef89abab09";
+const releaseId = "c433ac97e09bd2d360c1";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
