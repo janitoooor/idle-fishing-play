@@ -1,0 +1,15 @@
+Village Fishing — tail-double.wav
+
+Both source recordings were released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+FishFlappingTail.wav by ramattahatta
+https://freesound.org/people/ramattahatta/sounds/649003/
+Six primary strokes.
+
+Fish Flopping.wav by RatBird
+https://freesound.org/people/RatBird/sounds/570208/
+Five return strokes.
+
+The excerpts were trimmed, filtered, levelled, faded and packed into
+160 ms slots. The game pairs the strokes at playback time.

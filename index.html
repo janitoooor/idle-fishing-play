@@ -321,6 +321,11 @@
               </div>
             </div>
           </div>
+          <button type="button" class="tile hud-plate reel-hold" data-testid="reel-hold" hidden
+            aria-pressed="false" data-copy-label="reelHold" data-copy-hint="reelHoldHint">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#h-reel-readout"/></svg>
+            <span data-copy="reelHoldShort" data-fit-label="line"></span>
+          </button>
           <div class="right-tools">
             <p class="carry-help" data-testid="carry-help" role="status" hidden></p>
             <div class="drag-control" data-testid="drag-control" hidden>
@@ -497,7 +502,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-CKZRjz11.js","bytes":2039719},"style":{"url":"./assets/index-DHV7OTWD.css","bytes":495639}};
+const startupFiles = {"script":{"url":"./assets/index-Bz-dNw-P.js","bytes":2147419},"style":{"url":"./assets/index-DIeBpZWL.css","bytes":506955}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -561,7 +566,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "e62bad4e57d675b1fc48";
+const releaseId = "1a8087ce23c75688a479";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');
