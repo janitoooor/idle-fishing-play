@@ -252,7 +252,7 @@
             <div class="lake-status-content hud-plate">
               <div class="hud-level">
                 <button type="button" class="hud-profile" data-panel="profile" data-testid="open-profile" aria-haspopup="dialog" aria-controls="game-dialog">
-                  <img src="./assets/angler-profile-CRpeGivf.jpg" alt="" width="44" height="44">
+                  <img src="./assets/angler-profile-Bl0ayw2I.jpg" alt="" width="44" height="44">
                   <span data-testid="hud-level" data-fit-label="line"></span>
                 </button>
               </div>
@@ -302,7 +302,7 @@
         <footer class="game-footer" hidden>
           <div class="joystick" data-testid="joystick" role="group" data-copy-label="joystick" hidden><i aria-hidden="true"></i><svg class="stick-arrows" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9l5 7H45z M91 50l-7 5V45z M50 91l-5-7h10z M9 50l7-5v10z" fill="#d2bc91"/></svg></div>
           <div class="cast-distance" hidden>
-            <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" aria-controls="distance-track" aria-expanded="false">
+            <button type="button" class="tile hud-plate depth-toggle" data-testid="depth-toggle" data-icon="depth" aria-controls="distance-track" aria-expanded="false">
               <span class="quick-value" data-fit-label="line"></span>
             </button>
             <button type="button" class="tile hud-plate distance-toggle" data-testid="distance-toggle" data-icon="ruler" aria-controls="distance-track" aria-expanded="false">
@@ -408,13 +408,25 @@
         </nav>
         <div class="dialog-scroll" data-testid="dialog-scroll">
           <section class="settings-controls" hidden>
-            <label class="game-language">
+            <div class="game-language" data-testid="game-language" id="game-language" role="group" aria-labelledby="game-language-label">
               <span id="game-language-label" data-icon="globe" data-copy="language"></span>
-              <select data-testid="game-language" id="game-language" aria-labelledby="game-language-label">
-                <option value="ru" lang="ru">Русский</option>
-                <option value="en" lang="en">English</option>
-              </select>
-            </label>
+              <div class="language-flags">
+                <button type="button" lang="ru" aria-label="Русский" title="Русский" data-testid="language-ru" value="ru">
+                  <svg viewBox="0 0 30 18" aria-hidden="true">
+                    <path fill="#fff9ee" d="M0 0h30v18H0z"/><path fill="#295399" d="M0 6h30v6H0z"/><path fill="#cb3929" d="M0 12h30v6H0z"/>
+                  </svg>RU
+                </button>
+                <button type="button" lang="en" aria-label="English" title="English" data-testid="language-en" value="en">
+                  <svg viewBox="0 0 30 18" aria-hidden="true">
+                    <path fill="#233e74" d="M0 0h30v18H0z"/>
+                    <path stroke="#fff9ee" stroke-width="4" d="m0 0 30 18m0-18L0 18"/>
+                    <path stroke="#c82d2a" stroke-width="1.5" d="m0 0 30 18m0-18L0 18"/>
+                    <path stroke="#fff9ee" stroke-width="6" d="M15 0v18M0 9h30"/>
+                    <path stroke="#c82d2a" stroke-width="3.5" d="M15 0v18M0 9h30"/>
+                  </svg>EN
+                </button>
+              </div>
+            </div>
             <button type="button" class="sound-toggle" data-testid="sound" data-icon="settings-sound" aria-pressed="true"><span data-copy="sound"></span></button>
             <div class="volume-control">
               <label for="music-volume" data-icon="music" data-copy="musicVolume"></label>
@@ -425,6 +437,16 @@
               <label for="effects-volume" data-icon="sound" data-copy="effectsVolume"></label>
               <span id="effects-volume-value" aria-hidden="true"></span>
               <input id="effects-volume" type="range" min="0" max="100" value="80" data-testid="effects-volume">
+            </div>
+            <div class="volume-control">
+              <label for="speech-volume" data-icon="speech" data-copy="speechVolume"></label>
+              <span id="speech-volume-value" aria-hidden="true"></span>
+              <input id="speech-volume" type="range" min="0" max="100" value="80" data-testid="speech-volume">
+            </div>
+            <div class="volume-control ui-tone">
+              <label for="ui-tone" data-copy="uiTone"></label>
+              <span id="ui-tone-value" aria-hidden="true"></span>
+              <input id="ui-tone" type="range" min="0" max="100" value="22" data-testid="ui-tone">
             </div>
             <div class="gameplay-preferences">
               <label class="graphics-setting">
@@ -502,7 +524,7 @@ if (!isOfficialAddress) {
 }
 
 if (isOfficialAddress) {
-const startupFiles = {"script":{"url":"./assets/index-Bj4tiyJ8.js","bytes":2193703},"style":{"url":"./assets/index-Dc2cGPJL.css","bytes":509207}};
+const startupFiles = {"script":{"url":"./assets/index--vvZBgt0.js","bytes":2297580},"style":{"url":"./assets/index-C3FdA_Mt.css","bytes":698631}};
 // The production HTML supplies the URLs and decoded byte sizes of the two Vite outputs.
 const loadingBar = document.querySelector('#loading-progress');
 const loadingTrack = document.querySelector('#loading-track');
@@ -566,7 +588,7 @@ async function loadGame() {
 
 void loadGame().catch(showDownloadError);
 
-const releaseId = "6c909dd8bbf908be333f";
+const releaseId = "34e17c58ce76d09d7805";
 const status = document.querySelector('#pages-offline-status');
 const game = document.querySelector('.game');
 const loading = document.querySelector('#game-loading');

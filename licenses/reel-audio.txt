@@ -1,0 +1,25 @@
+Fishing Village — Birch Lake
+Reel audio credits
+
+reel-drive.wav
+FishingReel.WAV by rsths13 (Shimano Symetre)
+https://freesound.org/people/rsths13/sounds/249409/
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+Edited excerpt in mono, filtered, levelled, softened between handle
+turns and crossfaded for seamless looping.
+
+reel-run.wav
+Fishing reel by Ruben_Uitenweerde
+https://freesound.org/people/Ruben_Uitenweerde/sounds/486167/
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+drag.wav
+FieldRecording_FishingReelMechanism_2 by Omiranda14
+https://freesound.org/people/Omiranda14/sounds/789552/
+Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Both drag recordings were trimmed and processed. Individual clicks
+are selected, filtered, pitched and sequenced during playback.
